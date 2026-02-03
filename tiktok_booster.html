@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokBoost 2026 - Layanan Booster TikTok Gratis & Berbayar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .tt-gradient {
+            background: linear-gradient(135deg, #ff0050 0%, #ad00fe 50%, #00f2ea 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-button {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 80, 0.4);
+            transform: scale(1.02);
+        }
+        .bank-select {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .bank-select:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #00f2ea;
+        }
+        .bank-active {
+            background: rgba(0, 242, 234, 0.1) !important;
+            border-color: #00f2ea !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Promo Banner -->
+    <div class="tt-gradient py-2 text-center text-xs font-bold uppercase tracking-widest">
+        🚀 PROMO 2026: SEMUA METODE DEPOSIT BONUS SALDO 10%!
+    </div>
+
+    <!-- Header / Navbar -->
+    <nav class="p-5 flex justify-between items-center glass-card sticky top-0 z-50">
+        <div class="flex items-center space-x-2">
+            <div class="p-2 bg-pink-600 rounded-xl shadow-lg shadow-pink-500/20">
+                <i class="fab fa-tiktok text-xl"></i>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tighter">TokBoost<span class="text-pink-500">.</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-400">
+            <a href="#" onclick="showPage('home')" class="hover:text-white transition">Dashboard</a>
+            <a href="#" onclick="showPage('deposit')" class="text-cyan-400 hover:text-white transition flex items-center">
+                <i class="fas fa-wallet mr-2"></i> Isi Saldo
+            </a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="text-right hidden sm:block">
+                <p class="text-[10px] text-gray-500 font-bold uppercase">Saldo Anda</p>
+                <p id="userBalanceDisplay" class="text-sm font-mono text-green-400 font-bold">Rp 0</p>
+            </div>
+            <button onclick="showPage('deposit')" class="bg-white/10 p-2 rounded-lg border border-white/20 sm:hidden">
+                <i class="fas fa-plus text-green-500"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main id="homePage" class="flex-grow container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
+                Panel <span class="text-transparent bg-clip-text tt-gradient">Suntik Tercepat</span>
+            </h1>
+            <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                Bebas ketik jumlah hingga jutaan. Nikmati layanan premium dengan deposit mudah via berbagai Bank.
+            </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Order Form -->
+            <div class="lg:col-span-2 glass-card rounded-3xl p-8 shadow-2xl">
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Kategori</label>
+                            <select id="serviceType" onchange="toggleFreeMode()" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 focus:border-pink-500 outline-none transition appearance-none cursor-pointer">
+                                <option value="free" selected>🎁 Free Trial (Gratis)</option>
+                                <option value="premium">💎 Premium (Bayar Saldo)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Layanan</label>
+                            <select id="serviceItem" onchange="updatePrice()" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 focus:border-pink-500 outline-none transition appearance-none cursor-pointer">
+                                <!-- JS Populated -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Target (Link Video/Profil)</label>
+                        <input type="text" id="targetLink" placeholder="https://www.tiktok.com/..." class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 focus:border-cyan-400 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Jumlah</label>
+                        <input type="number" id="quantity" value="1000" oninput="updatePrice()" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 focus:border-pink-500 outline-none transition">
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] text-gray-500 font-bold uppercase">Total Biaya</p>
+                            <p id="totalPrice" class="text-2xl font-black text-white">Rp 0</p>
+                        </div>
+                        <button onclick="handleOrder()" id="orderBtn" class="tt-gradient px-8 py-4 rounded-xl font-extrabold glow-button">
+                            PESAN SEKARANG
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Info -->
+            <div class="space-y-6">
+                <div class="glass-card rounded-3xl p-6 border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-sm mb-2"><i class="fas fa-info-circle mr-2"></i>Informasi Akun</h3>
+                    <p class="text-xs text-gray-400">Status: <span class="text-green-400">Aktif</span></p>
+                    <p class="text-xs text-gray-400">ID: <span class="font-mono">#TK-2026-882</span></p>
+                    <button onclick="showPage('deposit')" class="w-full mt-4 py-2 bg-yellow-500 text-black text-xs font-bold rounded-lg hover:bg-yellow-400 transition uppercase tracking-wider">Top Up Saldo</button>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="font-bold text-sm mb-4 border-b border-white/5 pb-2">Antrean Live</h3>
+                    <div id="liveFeed" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Deposit Page -->
+    <main id="depositPage" class="hidden flex-grow container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <button onclick="showPage('home')" class="text-gray-500 hover:text-white mb-6 flex items-center text-sm">
+                <i class="fas fa-arrow-left mr-2"></i> Kembali ke Dashboard
+            </button>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Select Bank -->
+                <div class="glass-card rounded-3xl p-8">
+                    <h2 class="text-2xl font-bold mb-6">Pilih Metode Deposit</h2>
+                    
+                    <div class="space-y-3">
+                        <!-- Bank Kalbar -->
+                        <div onclick="selectBank('Bank Kalbar', '502XXXXXXXXX', 'ADMIN TOKBOOST', this)" class="bank-select p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between bank-active">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-[10px] text-center p-1">KALBAR</div>
+                                <span class="text-sm font-bold">Bank Kalbar</span>
+                            </div>
+                            <i class="fas fa-check-circle text-cyan-400"></i>
+                        </div>
+
+                        <!-- BCA -->
+                        <div onclick="selectBank('Bank BCA', '829XXXXXXXXX', 'ADMIN TOKBOOST', this)" class="bank-select p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-800 rounded-lg flex items-center justify-center font-bold text-xs">BCA</div>
+                                <span class="text-sm font-bold">Bank BCA</span>
+                            </div>
+                        </div>
+
+                        <!-- Mandiri -->
+                        <div onclick="selectBank('Bank Mandiri', '142XXXXXXXXXX', 'ADMIN TOKBOOST', this)" class="bank-select p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-yellow-600 rounded-lg flex items-center justify-center font-bold text-xs text-blue-900">MDR</div>
+                                <span class="text-sm font-bold">Bank Mandiri</span>
+                            </div>
+                        </div>
+
+                        <!-- BRI -->
+                        <div onclick="selectBank('Bank BRI', '002XXXXXXXXXXXX', 'ADMIN TOKBOOST', this)" class="bank-select p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center font-bold text-xs">BRI</div>
+                                <span class="text-sm font-bold">Bank BRI</span>
+                            </div>
+                        </div>
+
+                        <!-- QRIS/DANA -->
+                        <div onclick="selectBank('QRIS / E-Wallet', 'Tampilkan QR di Chat WA', 'ADMIN TOKBOOST', this)" class="bank-select p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg flex items-center justify-center font-bold text-xs italic">QRIS</div>
+                                <span class="text-sm font-bold text-pink-400">DANA / OVO / QRIS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="glass-card rounded-3xl p-8 border-t-4 border-cyan-400">
+                    <h2 class="text-2xl font-bold mb-6">Detail Pembayaran</h2>
+                    
+                    <div class="bg-black/40 p-6 rounded-2xl space-y-4 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase">Bank Tujuan:</span>
+                            <span id="displayBank" class="text-sm font-bold text-white uppercase tracking-wider">Bank Kalbar</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase">Nomor Rekening:</span>
+                            <span id="displayNoRek" class="text-sm font-mono font-bold text-cyan-400">502XXXXXXXXX</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase">Atas Nama:</span>
+                            <span id="displayName" class="text-sm font-bold text-white">ADMIN TOKBOOST</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2 ml-1">Jumlah Deposit (Min Rp 10.000)</label>
+                            <input type="number" id="depositAmount" placeholder="Contoh: 50000" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 focus:border-green-500 outline-none transition">
+                        </div>
+
+                        <button onclick="sendWhatsAppConfirmation()" class="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-xl font-bold transition flex items-center justify-center shadow-lg shadow-green-500/20">
+                            <i class="fab fa-whatsapp mr-2 text-xl"></i> KONFIRMASI PEMBAYARAN
+                        </button>
+                        <p class="text-[10px] text-center text-gray-500">Klik tombol di atas untuk mengirim bukti transfer ke Admin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Notification -->
+    <div id="modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="glass-card max-w-sm w-full p-8 rounded-3xl text-center">
+            <div id="modalIcon" class="text-5xl mb-4"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
+            <p id="modalMsg" class="text-gray-400 text-sm mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-3 bg-white text-black font-bold rounded-xl">TUTUP</button>
+        </div>
+    </div>
+
+    <footer class="mt-20 py-10 glass-card text-center">
+        <p class="text-gray-500 text-xs tracking-widest uppercase">&copy; 2026 TokBoost Next-Gen. Secured by Quantum Security.</p>
+    </footer>
+
+    <script>
+        // State
+        let currentBalance = 0;
+        let selectedBankData = { name: "Bank Kalbar", no: "502XXXXXXXXX", owner: "ADMIN TOKBOOST" };
+
+        const services = {
+            free: [
+                { id: 1, name: "🎁 Free TikTok Likes", price: 0 },
+                { id: 2, name: "🎁 Free TikTok Views", price: 0 }
+            ],
+            premium: [
+                { id: 3, name: "🔥 Real Likes HQ", price: 15 },
+                { id: 4, name: "👥 Real Followers", price: 85 },
+                { id: 5, name: "👁️ Viral Video Views", price: 5 }
+            ]
+        };
+
+        function showPage(page) {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('depositPage').classList.add('hidden');
+            if(page === 'home') document.getElementById('homePage').classList.remove('hidden');
+            if(page === 'deposit') document.getElementById('depositPage').classList.remove('hidden');
+        }
+
+        function selectBank(name, no, owner, element) {
+            selectedBankData = { name, no, owner };
+            document.getElementById('displayBank').innerText = name;
+            document.getElementById('displayNoRek').innerText = no;
+            document.getElementById('displayName').innerText = owner;
+            
+            // UI Toggle
+            document.querySelectorAll('.bank-select').forEach(el => el.classList.remove('bank-active'));
+            document.querySelectorAll('.bank-select i').forEach(i => i.remove());
+            element.classList.add('bank-active');
+            element.innerHTML += '<i class="fas fa-check-circle text-cyan-400"></i>';
+        }
+
+        function sendWhatsAppConfirmation() {
+            const amount = document.getElementById('depositAmount').value;
+            const bank = selectedBankData.name;
+            const phoneNumber = "628XXXXXXXXXX"; // GANTI DENGAN NOMOR WA ANDA
+            
+            if(!amount || amount < 10000) {
+                showModal('⚠️', 'Jumlah Salah', 'Minimal deposit adalah Rp 10.000');
+                return;
+            }
+
+            const message = encodeURIComponent(`Halo Admin TokBoost,\n\nSaya ingin konfirmasi deposit saldo:\n- Metode: ${bank}\n- Jumlah: Rp ${amount}\n- ID Akun: #TK-2026-882\n\nMohon segera diproses. Terima kasih.`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        function toggleFreeMode() {
+            const type = document.getElementById('serviceType').value;
+            const itemSelect = document.getElementById('serviceItem');
+            itemSelect.innerHTML = '';
+            services[type].forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.price;
+                opt.textContent = item.name;
+                itemSelect.appendChild(opt);
+            });
+            updatePrice();
+        }
+
+        function updatePrice() {
+            const type = document.getElementById('serviceType').value;
+            const pricePerItem = parseInt(document.getElementById('serviceItem').value);
+            const qty = parseInt(document.getElementById('quantity').value) || 0;
+            const total = pricePerItem * qty;
+            
+            if(type === 'free') {
+                document.getElementById('totalPrice').innerText = "GRATIS";
+            } else {
+                document.getElementById('totalPrice').innerText = "Rp " + new Intl.NumberFormat('id-ID').format(total);
+            }
+        }
+
+        function handleOrder() {
+            const type = document.getElementById('serviceType').value;
+            const qty = parseInt(document.getElementById('quantity').value) || 0;
+            const pricePerItem = parseInt(document.getElementById('serviceItem').value);
+            const link = document.getElementById('targetLink').value;
+            const total = pricePerItem * qty;
+
+            if(!link.includes('tiktok.com')) {
+                showModal('❌', 'Tautan Salah', 'Mohon masukkan tautan video TikTok yang valid.');
+                return;
+            }
+
+            if(type === 'premium') {
+                if(currentBalance < total) {
+                    showModal('⚠️', 'Saldo Kurang', 'Saldo Anda tidak mencukupi. Silakan lakukan Top Up terlebih dahulu.');
+                    return;
+                }
+                currentBalance -= total;
+                updateBalanceDisplay();
+            }
+
+            const btn = document.getElementById('orderBtn');
+            btn.disabled = true;
+            btn.innerText = "DIPROSES AI...";
+
+            setTimeout(() => {
+                showModal('🚀', 'Pesanan Diterima!', `Sebanyak ${new Intl.NumberFormat('id-ID').format(qty)} interaksi sedang dikirim.`);
+                btn.disabled = false;
+                btn.innerText = "PESAN SEKARANG";
+            }, 2000);
+        }
+
+        function updateBalanceDisplay() {
+            document.getElementById('userBalanceDisplay').innerText = "Rp " + new Intl.NumberFormat('id-ID').format(currentBalance);
+        }
+
+        function showModal(icon, title, msg) {
+            document.getElementById('modalIcon').innerText = icon;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function addLiveUpdate() {
+            const names = ['Andi', 'Siska', 'Budi', 'Rizky', 'Amelia', 'Daffa', 'Vina', 'Kevin', 'Sarah'];
+            const actions = ['Deposit via BCA Berhasil', 'Order 1M Views', 'Klaim Free Likes', 'Deposit via Bank Kalbar', 'Suntik 10k Followers'];
+            const name = names[Math.floor(Math.random() * names.length)];
+            const action = actions[Math.floor(Math.random() * actions.length)];
+            const div = document.createElement('div');
+            div.className = 'flex items-center space-x-3 text-[10px] animate-pulse';
+            div.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center font-bold text-cyan-400 border border-white/10">${name[0]}</div>
+                <div><span class="font-bold text-white">${name}***</span> <span class="text-gray-500">${action}</span></div>
+            `;
+            const feed = document.getElementById('liveFeed');
+            if (feed.children.length > 3) feed.removeChild(feed.lastChild);
+            feed.prepend(div);
+        }
+
+        toggleFreeMode();
+        setInterval(addLiveUpdate, 4000);
+    </script>
+</body>
+</html>
